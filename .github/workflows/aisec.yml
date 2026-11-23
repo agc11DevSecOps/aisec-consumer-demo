@@ -7,10 +7,10 @@ permissions:
   contents: read
 jobs:
   aisec:
-    uses: agc11DevSecOps/ai_Devsecops/.github/workflows/aisec-kit.yml@940bebe4b6da1f123baad055af6d26d2f7ae7afc
+    uses: agc11DevSecOps/ai_Devsecops/.github/workflows/aisec-kit.yml@1cb7e5d43917fae7f8a79ddd1c5e27d59895a597
     with:
       kit_repository: agc11DevSecOps/ai_Devsecops
-      kit_ref: 940bebe4b6da1f123baad055af6d26d2f7ae7afc
+      kit_ref: 1cb7e5d43917fae7f8a79ddd1c5e27d59895a597
       kit_path: fase9-secure-ai-pipeline
     secrets:
       kit_token: ${{ secrets.AISEC_KIT_TOKEN }}
