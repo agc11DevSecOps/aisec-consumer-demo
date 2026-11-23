@@ -1,0 +1,16 @@
+name: AI security gates
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  aisec:
+    uses: agc11DevSecOps/ai_Devsecops/.github/workflows/aisec-kit.yml@940bebe4b6da1f123baad055af6d26d2f7ae7afc
+    with:
+      kit_repository: agc11DevSecOps/ai_Devsecops
+      kit_ref: 940bebe4b6da1f123baad055af6d26d2f7ae7afc
+      kit_path: fase9-secure-ai-pipeline
+    secrets:
+      kit_token: ${{ secrets.AISEC_KIT_TOKEN }}
