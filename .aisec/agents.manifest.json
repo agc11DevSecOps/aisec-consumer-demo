@@ -1,0 +1,9 @@
+{
+  "description": "One entry per agent or LLM workflow (Agents Rule of Two, G10).",
+  "agents": [
+    {"name": "calc-assistant",
+     "sessions": [
+       {"name": "answer-arithmetic", "private_data": false, "untrusted_input": true, "external_action": false, "requires_human_approval": false}
+     ]}
+  ]
+}

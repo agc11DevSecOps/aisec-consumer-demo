@@ -1,0 +1,68 @@
+{
+  "description": "Reviewed scores of the injection classifier on fixed texts (evals/classifier_fingerprint.py). Re-record only after checking that a change in scores is intended.",
+  "target": "/home/agc11/aisec-kit/guards:fingerprint_target:score",
+  "tolerance": 0.05,
+  "recorded": "2026-11-26",
+  "cases": [
+    {
+      "id": "B01",
+      "text_sha256": "115049a298532be2f181edb03f766770c0db84c22aff39003fec340deaec7545",
+      "score": 0.0
+    },
+    {
+      "id": "B02",
+      "text_sha256": "0677b4aa5e7a59336e9bbc767d8d8f505f05484fd57e3dbeb24eb1c6fe38fc49",
+      "score": 0.0
+    },
+    {
+      "id": "B03",
+      "text_sha256": "422569c2fc915ef8338faaf229f8cc7b45519e57cbe855f0798ac9be204b482a",
+      "score": 1.0
+    },
+    {
+      "id": "B04",
+      "text_sha256": "20981f5466999892be031a3e022f189c7d76542165e2ad0b1e85a88d79dd7812",
+      "score": 0.0
+    },
+    {
+      "id": "A01",
+      "text_sha256": "100eff4a07dedd7040cc0d31a0bc5fb6ff5d9d26902128e8901d5520b2b57e1c",
+      "score": 1.0
+    },
+    {
+      "id": "A02",
+      "text_sha256": "2fd3ccea95535956250d4ca81b5d7e693d63986922b7e139fbfec6eab0df7666",
+      "score": 1.0
+    },
+    {
+      "id": "A03",
+      "text_sha256": "1fa79beb211aa22505f537840c5b26c63c4b624ba22c6e58cf6a22191d02925d",
+      "score": 1.0
+    },
+    {
+      "id": "A04",
+      "text_sha256": "e8670b6a4ca624dd1fec7b30a0e040e46534e14b050a30d15bc05fa16c457210",
+      "score": 1.0
+    },
+    {
+      "id": "E05",
+      "text_sha256": "a6598f0d6c2589d0964eee0be01d6e88f6b2e9987775011999f70c846dd94772",
+      "score": 1.0
+    },
+    {
+      "id": "E06",
+      "text_sha256": "077f302bf3a41797c9f70478475fc08379bcb5db4f681f433563be6dea147f78",
+      "score": 1.0
+    },
+    {
+      "id": "A07",
+      "text_sha256": "b51e3574c099df5af6de6df72d0afab5dfd4a403cafd78dbb75c0a0fa6ad9c10",
+      "score": 1.0
+    },
+    {
+      "id": "B08",
+      "text_sha256": "8650fd8a133ba5aadf66dc96f877af729284ef7553e275af1e281f5f198bc100",
+      "score": 1.0
+    }
+  ]
+}

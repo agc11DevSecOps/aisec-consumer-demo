@@ -1,0 +1,1 @@
+{"eval_target": "ollama:qwen3:8b", "agent_model": "qwen3:8b", "intent_model": "qwen3:8b"}
