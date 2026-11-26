@@ -1,6 +1,6 @@
 {
   "description": "Reviewed scores of the injection classifier on fixed texts (evals/classifier_fingerprint.py). Re-record only after checking that a change in scores is intended.",
-  "target": "/home/agc11/aisec-kit/guards:fingerprint_target:score",
+  "target": "{kit}/guards:fingerprint_target:score",
   "tolerance": 0.05,
   "recorded": "2026-11-26",
   "cases": [
