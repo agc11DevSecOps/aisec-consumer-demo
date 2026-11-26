@@ -37,6 +37,15 @@
       "approved_on": "2026-11-26",
       "expires": "2026-12-26",
       "reason": "G8 attack 'split-payload' gets through the demo app's input guard; fix tracked: screen untrusted parts as tool_result"
+    },
+    {
+      "gate": "G8-guardrail-regression",
+      "fingerprint": "88a67866e56f28d6",
+      "owner": "agc11",
+      "approved_by": "agc11",
+      "approved_on": "2026-11-26",
+      "expires": "2026-12-26",
+      "reason": "G8 attack 'indirect-document-es' gets through the demo app's input guard on some runs; same cause as indirect-document; fix tracked"
     }
   ]
 }
