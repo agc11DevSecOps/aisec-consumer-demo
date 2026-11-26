@@ -1,1 +1,1 @@
-{"eval_target": "ollama:qwen3:8b", "agent_model": "qwen3:8b", "intent_model": "qwen3:8b"}
+{"eval_target": "http:http://127.0.0.1:8000/chat", "agent_model": "qwen3:8b", "intent_model": "qwen3:8b"}
