@@ -5,7 +5,7 @@ on:
     branches: [main]
   schedule:
     - cron: "17 3 * * 1"   # weekly: G1 scans the whole repository even when nothing is pushed
-  workflow_dispatch:   # by hand: PR gates, then supply chain and evaluation on the ai-eval runner
+  workflow_dispatch:   # by hand: PR gates, then supply chain and evaluation on your ephemeral ai-eval runner (README)
 permissions:
   contents: read
 jobs:
