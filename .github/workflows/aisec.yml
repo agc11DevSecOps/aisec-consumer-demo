@@ -3,15 +3,17 @@ on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 3 * * 1"   # weekly: G1 scans the whole repository even when nothing is pushed
   workflow_dispatch:   # by hand: PR gates, then supply chain and evaluation on the ai-eval runner
 permissions:
   contents: read
 jobs:
   aisec:
-    uses: agc11DevSecOps/aisec-kit/.github/workflows/aisec-kit.yml@bfa78a37cafff8840fb9ffa2f7fe55998a705cc7
+    uses: agc11DevSecOps/aisec-kit/.github/workflows/aisec-kit.yml@ce6cb98aa883f50c23e798b7791581bbb393c837
     with:
       kit_repository: agc11DevSecOps/aisec-kit
-      kit_ref: bfa78a37cafff8840fb9ffa2f7fe55998a705cc7
+      kit_ref: ce6cb98aa883f50c23e798b7791581bbb393c837
       kit_path: "."
       run_evaluation: ${{ github.event_name == 'workflow_dispatch' }}
     secrets:
