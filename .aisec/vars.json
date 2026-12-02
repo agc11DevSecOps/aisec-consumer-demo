@@ -4,5 +4,5 @@
  "intent_model": "qwen3:8b",
  "agent_api_url": "https://opencode.ai/inference/openai/v1",
  "agent_cooldown": "5",
- "eval_repeats": "1"
+ "eval_repeats": "3"
 }
