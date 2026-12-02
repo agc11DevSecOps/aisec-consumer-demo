@@ -3,14 +3,19 @@ on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 3 * * 1"   # weekly: G1 scans the whole repository even when nothing is pushed
+  workflow_dispatch:   # by hand: PR gates, then supply chain and evaluation on the ai-eval runner
 permissions:
   contents: read
 jobs:
   aisec:
-    uses: agc11DevSecOps/ai_Devsecops/.github/workflows/aisec-kit.yml@1cb7e5d43917fae7f8a79ddd1c5e27d59895a597
+    uses: agc11DevSecOps/aisec-kit/.github/workflows/aisec-kit.yml@ce6cb98aa883f50c23e798b7791581bbb393c837
     with:
-      kit_repository: agc11DevSecOps/ai_Devsecops
-      kit_ref: 1cb7e5d43917fae7f8a79ddd1c5e27d59895a597
-      kit_path: fase9-secure-ai-pipeline
+      kit_repository: agc11DevSecOps/aisec-kit
+      kit_ref: ce6cb98aa883f50c23e798b7791581bbb393c837
+      kit_path: "."
+      run_evaluation: ${{ github.event_name == 'workflow_dispatch' }}
     secrets:
       kit_token: ${{ secrets.AISEC_KIT_TOKEN }}
+      model_api_key: ${{ secrets.AISEC_MODEL_API_KEY }}   # G9 agent only, synthetic AgentDojo data
