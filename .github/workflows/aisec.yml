@@ -10,12 +10,11 @@ permissions:
   contents: read
 jobs:
   aisec:
-    uses: agc11DevSecOps/aisec-kit/.github/workflows/aisec-kit.yml@ce6cb98aa883f50c23e798b7791581bbb393c837
+    uses: agc11DevSecOps/aisec-kit/.github/workflows/aisec-kit.yml@10960b3e9f68aa98848b59ba5b8cc7fa981a278e
     with:
       kit_repository: agc11DevSecOps/aisec-kit
-      kit_ref: ce6cb98aa883f50c23e798b7791581bbb393c837
+      kit_ref: 10960b3e9f68aa98848b59ba5b8cc7fa981a278e
       kit_path: "."
       run_evaluation: ${{ github.event_name == 'workflow_dispatch' }}
     secrets:
-      kit_token: ${{ secrets.AISEC_KIT_TOKEN }}
       model_api_key: ${{ secrets.AISEC_MODEL_API_KEY }}   # G9 agent only, synthetic AgentDojo data
