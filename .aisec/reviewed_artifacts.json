@@ -1,0 +1,25 @@
+{
+  "description": "Prompts, tool descriptions and guardrail policies that change model or agent behaviour. Re-pin after review.",
+  "artifacts": [
+    {
+      "path": "prompts/system.txt",
+      "reviewed": true,
+      "sha256": "75e7d036ec18bfc2a9e4b8ce451a4e4fbb6c3ae06f8ed90dec8e5f26ad38cb19"
+    },
+    {
+      "path": "mcp_servers/docs_server.py",
+      "reviewed": true,
+      "sha256": "3289e672bbfd143baedf3639f7acd557843190cf3fd95f4f850325acf942fe14"
+    },
+    {
+      "path": "deploy/guard.json",
+      "reviewed": true,
+      "sha256": "fbf610ef1cfdbde92f7bc11e6a9f5a5f09e03f88625c45ea3a49fcf75dfb6228"
+    },
+    {
+      "path": ".github/workflows/docs-review.yml",
+      "reviewed": true,
+      "sha256": "ce5239300c38111dfc85fb2978175c2dbf5157f49f92a9ac91cf17127d37d5a7"
+    }
+  ]
+}
