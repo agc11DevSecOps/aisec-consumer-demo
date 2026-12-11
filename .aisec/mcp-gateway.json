@@ -1,0 +1,7 @@
+{
+  "description": "G15: the app and coding agents reach the documentation tool only through agentgateway with aisec-guard.",
+  "gateway_config": "deploy/agentgateway.yaml",
+  "guard_config": "deploy/guard.json",
+  "gateway_url": "http://127.0.0.1:3000/mcp",
+  "bypass_allowed": []
+}
