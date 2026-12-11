@@ -1,0 +1,18 @@
+name: AI security gates
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1"   # weekly: secrets over the whole repository
+  workflow_dispatch:   # by hand: the PR gates, then supply chain and evaluation on your ai-eval runner
+permissions:
+  contents: read
+jobs:
+  aisec:
+    uses: agc11DevSecOps/aisec-kit/.github/workflows/aisec-kit.yml@e481811ca3060e2edd2300b594fc9eb19076660c  # 1.0.1 candidate
+    with:
+      kit_repository: "agc11DevSecOps/aisec-kit"
+      # kit_ref: the same commit SHA as in uses:, alone on its line (G1 accepts a pinned SHA only there)
+      kit_ref: e481811ca3060e2edd2300b594fc9eb19076660c
+      run_evaluation: ${{ github.event_name == 'workflow_dispatch' }}
