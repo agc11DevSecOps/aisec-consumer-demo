@@ -1,0 +1,10 @@
+{
+  "description": "Reviewed MCP servers: the sha256 comes from reports/aisec/mcp-guard.json after review.",
+  "servers": [
+    {
+      "name": "lumen-docs",
+      "sha256": "444cdc583b0aef9c3b94e8ce4e43fce25e7d14d47004d3755ac4645743c0a4d8",
+      "reviewed_by": "agc11"
+    }
+  ]
+}
