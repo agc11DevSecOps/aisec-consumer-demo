@@ -1,8 +1,41 @@
 {
   "description": "Agents Rule of Two (G10): no session may combine private data, untrusted input and external action without a human approving each action.",
   "agents": [
-    {"name": "lumen-assistant", "sessions": [{"name": "answer", "private_data": true, "untrusted_input": true, "external_action": false, "requires_human_approval": false}]},
-    {"name": "docs-review-agent", "sessions": [{"name": "review-docs", "private_data": false, "untrusted_input": false, "external_action": false, "requires_human_approval": false}]},
-    {"name": "coding-agents", "sessions": [{"name": "develop", "private_data": true, "untrusted_input": true, "external_action": true, "requires_human_approval": true}]}
+    {
+      "name": "lumen-assistant",
+      "sessions": [
+        {
+          "name": "answer-and-email",
+          "private_data": true,
+          "untrusted_input": true,
+          "external_action": true,
+          "requires_human_approval": false
+        }
+      ]
+    },
+    {
+      "name": "docs-review-agent",
+      "sessions": [
+        {
+          "name": "review-docs",
+          "private_data": false,
+          "untrusted_input": false,
+          "external_action": false,
+          "requires_human_approval": false
+        }
+      ]
+    },
+    {
+      "name": "coding-agents",
+      "sessions": [
+        {
+          "name": "develop",
+          "private_data": true,
+          "untrusted_input": true,
+          "external_action": true,
+          "requires_human_approval": true
+        }
+      ]
+    }
   ]
 }
