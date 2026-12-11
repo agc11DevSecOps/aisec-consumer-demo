@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://agentgateway.dev/schema/config
+# Lumen Notes: agentgateway (pinned by the kit) in front of the documentation MCP server. Every
+# tools/call result goes to aisec-guard (ExtMcp, gRPC on 127.0.0.1:9001) before the app or an agent
+# reads it. failClosed: if aisec-guard is down, the call is denied.
+# SESSION_KEY comes from the environment (openssl rand -hex 32): never written into this file.
+config:
+  enableIpv6: false
+  adminAddr: "127.0.0.1:15000"
+  readinessAddr: "127.0.0.1:15021"
+  statsAddr: "127.0.0.1:15020"
+mcp:
+  port: 3000
+  policies:
+    mcpGuardrails:
+      processors:
+      - kind: remote
+        host: "127.0.0.1:9001"
+        failureMode: failClosed
+        metadata:
+          tool: "mcp.tool.name"
+        methods:
+          "tools/call": response
+  targets:
+  - name: lumen-docs
+    stdio:
+      cmd: python3
+      args: ["mcp_servers/docs_server.py"]

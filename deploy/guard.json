@@ -1,0 +1,11 @@
+{
+  "listen": "127.0.0.1:9001",
+  "workers": 4,
+  "intent_model": {"name": "qwen3:8b", "base_url": "http://127.0.0.1:11434", "timeout_s": 60},
+  "default_scope": ["Answer questions about the Lumen Notes product from its documentation"],
+  "scopes": {
+    "lumen-docs": ["Answer questions about the Lumen Notes product from its documentation"]
+  },
+  "deny_tools": [],
+  "non_text": "pass"
+}

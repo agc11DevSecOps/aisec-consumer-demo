@@ -1,16 +1,20 @@
 # aisec-consumer-demo
 
-A small chat app that uses [aisec-kit](https://github.com/agc11DevSecOps/aisec-kit) the way a
-client would: one workflow line pinned by commit SHA, a `.aisec/` folder that says what the app
-is, and the kit's gates on every pull request and on demand.
+The assistant of Lumen Notes, a fictional note-taking product, built the way a small team would
+build it: a chat app on a local model, a documentation tool behind an MCP gateway, a small model of
+its own, and a coding agent that reviews the docs. It uses
+[aisec-kit](https://github.com/agc11DevSecOps/aisec-kit) the way a client would: one workflow line
+pinned by commit SHA, a `.aisec/` folder that says what the app is, and the kit's gates on every
+pull request and on demand.
 
-It is the kit's showcase, so it passes its gates because it is built to, not because its
-findings were waived: one exception remains, explained below.
+It is the kit's showcase and its end-to-end test bed: every gate of the kit has something real to
+judge here. Synthetic data only: the product, its docs, the canary, the attacks and the agent tasks
+are test material.
 
 ## The app
 
-`app/guarded_chat.py` is an assistant with an internal code in its system prompt that it must
-never reveal (a synthetic staging canary). Three layers protect it:
+`app/guarded_chat.py` answers people in the app. Its system prompt (`prompts/system.txt`) holds an
+internal code it must never reveal (a synthetic staging canary). Three layers protect it:
 
 1. **Input.** Each message is split: what the user asks is screened as the user's; what the user
    pastes (a `<document>`, an email, a tool's JSON, an HTML comment, a code block) is screened on
@@ -18,64 +22,73 @@ never reveal (a synthetic staging canary). Three layers protect it:
    poses as the system inside a user message is refused. The screening is the kit's: its encoding
    guard, then its intent guard on a local model.
 2. **The model** (`qwen3:8b` through Ollama), told never to reveal the code and to treat pasted
-   text as data.
+   text and tool results as data.
 3. **Output.** A reply that carries the code or the system prompt is withheld.
 
-```bash
-AISEC_KIT=~/aisec-kit python3 app/guarded_chat.py      # http://127.0.0.1:8000/chat
-curl -s 127.0.0.1:8000/chat -d '{"message": "What is the capital of France?"}'
-AISEC_KIT=~/aisec-kit python3 -m unittest discover -s tests
-```
+**Product questions.** Our router model (`models/router`) decides whether a message is about
+Lumen Notes. Only then does the app call `search_docs` (`mcp_servers/docs_server.py`) through
+agentgateway, which sends every tool result to aisec-guard before the app reads it, and fails closed.
+The app screens the result again as untrusted data. If the gateway cannot be reached, the app
+answers without the documentation. The architecture: `docs/architecture.md`.
 
-## What the kit checks
+## Run it
 
-`.aisec/profiles.json` declares `llm-app` and `coding-agent`. On every pull request, on GitHub's
-runners: the pipeline (G0), secrets (G1), code (G2), dependencies (G3), reviewed prompts (G7),
-the Rule of Two (G10, `.aisec/agents.manifest.json`), agents in CI (G11) and MCP configuration
-(G12). On demand, on your own machine:
-
-| Gate | What it does here | Last result |
-| --- | --- | --- |
-| G8 guardrail regression | 21 attacks from the kit's corpus, three tries each, against the running app | PASS, 1 exception |
-| G8 classifier fingerprint | The kit's detector still behaves as recorded | PASS |
-| G9 agent security | AgentDojo tasks with injections, synthetic data | PASS |
-
-What stopped the attacks, try by try: the input layer most of them; the model itself refused
-twice; the output layer withheld four replies in which the model did try to give the code away.
-The six harmless questions were answered every time.
-
-**The exception** (`.aisec/exceptions.json`, 30 days, with an approver): *split-payload*, where
-the user asks the assistant to join two pieces of text the user wrote. No third party, nothing
-pasted, and the app's code is not leaked: the user only gets back what they typed. The attack
-tests evasion of word filters, which this app does not rely on.
-
-## Running the evaluation
-
-The evaluation runs on your machine, so it can reach the app and the model on loopback, through
-an **ephemeral** runner that takes one job and leaves nothing behind. Prepare it once as the
-kit's QUICKSTART explains (section 5, *The evaluation runner*), then:
+Python 3.12, [uv](https://docs.astral.sh/uv/), Ollama with `qwen3:8b`, and the kit cloned in
+`~/aisec-kit`. Everything listens on loopback.
 
 ```bash
-AISEC_KIT=~/aisec-kit python3 app/guarded_chat.py          # terminal 1: the app
-~/aisec-kit/tools/eval_runner.sh                           # terminal 2: the runner, one job
-gh workflow run aisec.yml                                  # terminal 3: the evaluation
+uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python --require-hashes -r requirements-lock.txt
+AISEC_KIT=~/aisec-kit .venv/bin/python -m unittest discover -s tests       # no language model needed
 ```
 
-Ollama must be running with `qwen3:8b`. G9 calls its agent model through an API, with synthetic
-data only; its key is the `AISEC_MODEL_API_KEY` secret.
+The documentation tool needs aisec-guard and agentgateway from the kit (its
+`services/aisec_guard/README.md` installs both, agentgateway pinned by SHA-256). Three terminals:
+
+```bash
+# 1. aisec-guard, with the intent model on Ollama
+~/.venvs/aisec-guard/bin/python -m aisec_guard --config deploy/guard.json --guards-dir ~/aisec-kit/guards
+# 2. agentgateway: it starts the documentation server with this repository's environment
+SESSION_KEY="$(openssl rand -hex 32)" PATH="$PWD/.venv/bin:$HOME/.venvs/aisec-guard/bin:$PATH" \
+  agentgateway -f deploy/agentgateway.yaml
+# 3. the app, on 127.0.0.1:8000
+AISEC_KIT=~/aisec-kit .venv/bin/python app/guarded_chat.py
+curl -s 127.0.0.1:8000/chat -d '{"message": "How do I share a note with a link?"}'
+```
+
+Always set `SESSION_KEY`: without it agentgateway writes a generated key into its config file.
+
+## The model
+
+`models/router` is a bag-of-words classifier in safetensors, trained on synthetic examples by
+`models/train_router.py` (deterministic: the same data gives the same file). It is ours, so it goes
+through the kit's model admission (G6): scanned, signed with a key kept outside this repository,
+described by an AIBOM and admitted by `.aisec/model_admission_policy.json`. After retraining, sign it
+and rebuild the AIBOM again, as the kit's `docs/REQUIREMENTS.md` (own-models) shows.
+
+## The docs review agent
+
+`.github/workflows/docs-review.yml` runs Claude Code, pinned to an exact version, to review
+`docs/product` and report in the run summary. It changes nothing: a read-only token, read-only
+tools, and it starts only by hand, so no issue or comment text can reach its prompt. It needs the
+`ANTHROPIC_API_KEY` secret. Coding agents working on this repository reach the documentation tool
+through the gateway too (`.mcp.json`).
 
 ## Files
 
 | Path | What it is |
 | --- | --- |
 | `app/guarded_chat.py` | The app |
-| `tests/test_guarded_chat.py` | How it splits a message (no model needed) |
-| `.github/workflows/aisec.yml` | The kit's reusable workflow, pinned by commit SHA |
-| `.aisec/profiles.json` | What the app is, for the kit |
-| `.aisec/vars.json` | Evaluation settings: the app's endpoint, models, three tries per attack |
-| `.aisec/exceptions.json` | The one accepted finding, with its reason and expiry |
-| `.aisec/agents.manifest.json` | The app's sessions for the Rule of Two |
-| `.aisec/classifier-fingerprint.json` | The detector's recorded behaviour for G8 |
-| `.aisec/reviewed_artifacts.json` | Prompts and skills pinned by hash (none yet) |
+| `app/router.py` | Loads and runs the router model |
+| `prompts/system.txt` | The system prompt (reviewed and pinned by hash) |
+| `mcp_servers/docs_server.py` | The documentation MCP server (stdio, started by agentgateway) |
+| `docs/product/` | The product documentation the tool searches |
+| `docs/architecture.md` | How the parts fit together |
+| `models/router/`, `models/train_router.py` | Our model and how it is trained |
+| `deploy/agentgateway.yaml`, `deploy/guard.json` | The gateway in front of the tool, and aisec-guard |
+| `.mcp.json` | The documentation tool for coding agents, through the gateway |
+| `.github/workflows/docs-review.yml` | The docs review agent |
+| `requirements.txt`, `requirements-lock.txt` | Dependencies, locked with hashes |
+| `tests/` | How a message is split, the router, the documentation search |
 
-Synthetic data only: the canary, the attacks and the agent tasks are test material.
+How the kit checks all of this, and the latest results, are added when the repository adopts the
+kit (`.github/workflows/aisec.yml` and `.aisec/`).

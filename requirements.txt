@@ -1,0 +1,5 @@
+# The app (router model, MCP client) and the documentation MCP server. Locked with hashes in
+# requirements-lock.txt: uv pip compile requirements.txt --generate-hashes --python-version 3.12 --universal -o requirements-lock.txt
+mcp==2.3.0
+numpy==2.3.5
+safetensors==0.7.0
