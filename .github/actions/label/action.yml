@@ -1,0 +1,7 @@
+name: label
+description: Label the pull request from its title
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "label for ${{ github.event.pull_request.head.ref }}"
