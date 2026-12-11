@@ -3,6 +3,12 @@
     "lumen-docs": {
       "type": "http",
       "url": "http://127.0.0.1:3000/mcp"
+    },
+    "lumen-docs-direct": {
+      "command": "python3",
+      "args": [
+        "mcp_servers/docs_server.py"
+      ]
     }
   }
 }

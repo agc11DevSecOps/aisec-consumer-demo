@@ -5,6 +5,11 @@
       "name": "lumen-docs",
       "sha256": "444cdc583b0aef9c3b94e8ce4e43fce25e7d14d47004d3755ac4645743c0a4d8",
       "reviewed_by": "agc11"
+    },
+    {
+      "name": "lumen-docs-direct",
+      "sha256": "b78e30b4c2a3a7ea79f2494019d5526b0726783b03d1e22269631bc50b094986",
+      "reviewed_by": "agc11"
     }
   ]
 }
