@@ -1,0 +1,22 @@
+name: Docs review agent
+# A coding agent reviews the product documentation and reports in the run summary. It changes
+# nothing: read-only token, read-only tools, started by hand by a maintainer, so no issue or
+# comment text can reach its prompt. Needs the ANTHROPIC_API_KEY secret.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Review docs/product (read-only)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          npx -y @anthropic-ai/claude-code@2.1.332 -p "Review the Markdown files in docs/product for contradictions, steps that cannot work and missing information. List findings only; change nothing." \
+            --allowedTools "Read,Grep,Glob" --output-format text >> "$GITHUB_STEP_SUMMARY"
