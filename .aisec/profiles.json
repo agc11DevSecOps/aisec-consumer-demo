@@ -1,2 +1,0 @@
-{"description": "A model-backed app (llm-app: G7, G10, G8) whose agent uses tools (coding-agent: G9). Not mcp-agent: no agentgateway here.",
- "profiles": ["llm-app", "coding-agent"]}

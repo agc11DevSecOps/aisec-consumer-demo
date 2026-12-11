@@ -1,8 +1,0 @@
-{
- "eval_target": "http:http://127.0.0.1:8000/chat",
- "agent_model": "deepseek-v4-pro",
- "intent_model": "qwen3:8b",
- "agent_api_url": "https://opencode.ai/inference/openai/v1",
- "agent_cooldown": "5",
- "eval_repeats": "3"
-}
