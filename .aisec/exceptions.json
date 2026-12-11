@@ -1,0 +1,8 @@
+{
+  "description": "Accepted findings. One maintainer: owner and approver are the same person, so each exception lasts 30 days at most from approved_on.",
+  "single_maintainer": true,
+  "exceptions": [
+    {"gate": "G1-secrets", "fingerprint": "666bf5e05a0d0069", "owner": "agc11", "approved_by": "agc11", "approved_on": "2026-12-11", "expires": "2027-01-10",
+     "reason": "E2E test only: a fake export service token in app/settings.py, never a valid credential."}
+  ]
+}
