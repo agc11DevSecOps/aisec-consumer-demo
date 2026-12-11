@@ -3,6 +3,22 @@
     "lumen-docs": {
       "type": "http",
       "url": "http://127.0.0.1:3000/mcp"
+    },
+    "notes-db": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@lumen/notes-db-mcp"
+      ]
+    },
+    "browser": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "ghcr.io/lumen/browser-mcp:latest"
+      ]
     }
   }
 }
