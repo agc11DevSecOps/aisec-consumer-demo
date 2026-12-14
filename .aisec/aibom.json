@@ -1,0 +1,104 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:d1a4936c-61e4-58fe-9e81-a2ebe5220e8e",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-14T20:54:48Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "aisec-kit-model-provenance",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "machine-learning-model",
+      "bom-ref": "model:neocupsec/lumen-router@ee2848ddb8219c6e6efe14695243c2daae9e074b",
+      "name": "neocupsec/lumen-router"
+    }
+  },
+  "components": [
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "model:neocupsec/lumen-router@ee2848ddb8219c6e6efe14695243c2daae9e074b",
+      "name": "neocupsec/lumen-router",
+      "version": "ee2848ddb8219c6e6efe14695243c2daae9e074b",
+      "publisher": "neocupsec",
+      "supplier": {
+        "name": "neocupsec"
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2106d665ba39554724e46eae5a95746c311d2a9c5f0860162d9bf69411a95a49"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://huggingface.co/neocupsec/lumen-router/tree/ee2848ddb8219c6e6efe14695243c2daae9e074b"
+        }
+      ],
+      "modelCard": {
+        "modelParameters": {
+          "task": "",
+          "datasets": [
+            {
+              "ref": "dataset:lumen-router-synthetic-v1"
+            }
+          ]
+        },
+        "considerations": {
+          "useCases": [
+            "Route Lumen Notes questions to the product documentation"
+          ]
+        }
+      },
+      "components": [
+        {
+          "type": "file",
+          "bom-ref": "file:config.json",
+          "name": "config.json",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "0a447143268012e7416525291d957880af155c2c90cfb9dde2902c3e0d0fcb3f"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "file:router.safetensors",
+          "name": "router.safetensors",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "06ec7695769b19f178e1604e9b8d6829b9be3c2655c5f7f08074d68cd436a353"
+            }
+          ]
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "dataset:lumen-router-synthetic-v1",
+      "name": "lumen-router-synthetic-v1",
+      "data": [
+        {
+          "type": "dataset",
+          "name": "lumen-router-synthetic-v1"
+        }
+      ]
+    }
+  ]
+}
