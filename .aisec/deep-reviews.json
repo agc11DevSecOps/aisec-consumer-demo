@@ -1,0 +1,20 @@
+{
+  "description": "G14: deep reviews this repository owes before a release. Each is due when its inputs change or its record is older than max_age_days. A person runs the review, reads it and commits the record.",
+  "reviews": [
+    {
+      "id": "threat-model",
+      "max_age_days": 180,
+      "record": ".aisec/reviews/threat-model.json",
+      "inputs": [
+        ".aisec/agents.manifest.json",
+        ".aisec/mcp.allowlist.json",
+        ".mcp.json",
+        "docs/architecture.md",
+        "deploy/agentgateway.yaml",
+        "deploy/guard.json",
+        "app/guarded_chat.py",
+        "mcp_servers/docs_server.py"
+      ]
+    }
+  ]
+}
