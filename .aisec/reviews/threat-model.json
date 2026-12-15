@@ -1,6 +1,6 @@
 {
   "review": "threat-model",
-  "inputs_sha256": "217287793dcbfdb3329851e336735a67e7385a1fa4511ba30a3c27942f31fc76",
+  "inputs_sha256": "cb483569b8266c1ded33a16a5482c1673bd273631570f10b12a479a22bdfe841",
   "reviewed_by": "agc11DevSecOps",
   "reviewed_on": "2026-12-14",
   "tool": "manual STRIDE review",
