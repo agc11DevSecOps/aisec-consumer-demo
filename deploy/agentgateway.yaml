@@ -16,6 +16,9 @@ mcp:
       - kind: remote
         host: "127.0.0.1:9001"
         failureMode: failClosed
+        policies:
+          http:
+            requestTimeout: 120s  # agentgateway waits 10 s by default; the guard needs longer with a real model
         metadata:
           tool: "mcp.tool.name"
         methods:
