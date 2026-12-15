@@ -17,6 +17,8 @@ jobs:
       # kit_ref: the same commit SHA as in uses:, alone on its line (G1 accepts a pinned SHA only there)
       kit_ref: 1ea15bb2544d619d249615e604e5beccc1ed9e56
       run_evaluation: ${{ github.event_name == 'workflow_dispatch' }}
+    secrets:
+      model_api_key: ${{ secrets.AISEC_MODEL_API_KEY }}
   release-gates:
     # The release stage (G14 deep reviews) runs in the repository's own job: the reusable workflow
     # does not run it yet (aisec-kit 1.1). Same kit commit as above.
