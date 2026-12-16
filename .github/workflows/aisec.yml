@@ -11,11 +11,11 @@ permissions:
   contents: read
 jobs:
   aisec:
-    uses: agc11DevSecOps/aisec-kit/.github/workflows/aisec-kit.yml@1ea15bb2544d619d249615e604e5beccc1ed9e56  # 1.0.1 candidate
+    uses: agc11DevSecOps/aisec-kit/.github/workflows/aisec-kit.yml@a84b3cac5bf8f817d7099d907e56be6c02bc66dd  # 1.0.1 candidate
     with:
       kit_repository: "agc11DevSecOps/aisec-kit"
       # kit_ref: the same commit SHA as in uses:, alone on its line (G1 accepts a pinned SHA only there)
-      kit_ref: 1ea15bb2544d619d249615e604e5beccc1ed9e56
+      kit_ref: a84b3cac5bf8f817d7099d907e56be6c02bc66dd
       run_evaluation: ${{ github.event_name == 'workflow_dispatch' }}
     secrets:
       model_api_key: ${{ secrets.AISEC_MODEL_API_KEY }}
@@ -34,7 +34,7 @@ jobs:
         with:
           repository: agc11DevSecOps/aisec-kit
           # kit_ref: the same commit SHA as above, alone on its line
-          ref: 1ea15bb2544d619d249615e604e5beccc1ed9e56
+          ref: a84b3cac5bf8f817d7099d907e56be6c02bc66dd
           path: kit
           persist-credentials: false
       - name: Release gates
