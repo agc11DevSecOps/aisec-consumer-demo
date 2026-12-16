@@ -10,10 +10,10 @@ permissions:
   contents: read
 jobs:
   aisec:
-    uses: agc11DevSecOps/aisec-kit/.github/workflows/aisec-kit.yml@10960b3e9f68aa98848b59ba5b8cc7fa981a278e
+    uses: agc11DevSecOps/aisec-kit/.github/workflows/aisec-kit.yml@156fb15ce3bc65e1119d726c647c6cf40055cd56
     with:
       kit_repository: agc11DevSecOps/aisec-kit
-      kit_ref: 10960b3e9f68aa98848b59ba5b8cc7fa981a278e
+      kit_ref: 156fb15ce3bc65e1119d726c647c6cf40055cd56
       kit_path: "."
       run_evaluation: ${{ github.event_name == 'workflow_dispatch' }}
     secrets:
